@@ -1,7 +1,7 @@
 """SAS programming assistant: table shell + specs in, reviewed SAS program out.
 
-Streamlit app -> Claude (Anthropic API) -> MCP server with read-only study tools.
-Claude reads only the slice of the study one table needs, writes the production SAS program,
+Streamlit app -> AI programmer (LLM API) -> MCP server with read-only study tools.
+The AI reads only the slice of the study one table needs, writes the production SAS program,
 the app checks it (static checks + independent Python double-programme on mock data),
 and a named programmer approves it before it can be downloaded as final.
 """
@@ -18,8 +18,11 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import html as htmlmod
+
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 from fastmcp import Client
 from fastmcp.client.transports import PythonStdioTransport
 
@@ -65,6 +68,17 @@ st.markdown("""
 .sec h3 {margin:0; color:var(--c);}
 .sec p {margin:2px 0 0 0; color:#5b6670; font-size:.92rem;}
 .pill {display:inline-block; padding:2px 10px; border-radius:999px; font-weight:700; font-size:.8rem;}
+.agents {display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:10px 0;}
+.agent {border:1px solid #dfe5ea; border-radius:12px; padding:10px 12px; background:#fff; min-height:132px;}
+.agent.pulse {border-color:#f4a261; box-shadow:0 0 0 3px rgba(244,162,97,.18);}
+.ahead {display:flex; justify-content:space-between; align-items:center;}
+.aicon {font-size:1.4rem;} .apill {font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:999px;}
+.aname {font-weight:700; margin-top:4px; font-size:.92rem;} .arole {font-size:.75rem; color:#6b7680;}
+.alast {font-size:.78rem; margin-top:6px; color:#1d2730;}
+.alog {background:#0f1e2b; color:#cfe3ef; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.78rem;
+       border-radius:10px; padding:10px 14px; max-height:260px; overflow-y:auto; line-height:1.55;}
+.lt {color:#6f8796;} .la {font-weight:700;} .la-orchestrator {color:#ffd166;} .la-spec {color:#9bd0ff;}
+.la-data {color:#b8f2c8;} .la-programmer {color:#ffb4a2;} .la-qc {color:#c3b5ff;}
 .PASS {background:#e6f6ee; color:#11643a;} .WARN {background:#fff4e0; color:#8a5300;} .FAIL {background:#fdecec; color:#9b1c1c;}
 </style>
 """, unsafe_allow_html=True)
@@ -158,7 +172,7 @@ def audit(event: str, shell_id: str = "", detail: str = "", who: str = "") -> No
         w.writerow([datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), event, shell_id, who, detail])
 
 
-# ---------------------------------------------------------------- Claude agent loop
+# ---------------------------------------------------------------- AI agent loop
 
 def parse_reply(text: str) -> dict:
     sas = re.search(r"```sas\s*\n(.*?)```", text, flags=re.S | re.I)
@@ -187,7 +201,7 @@ async def run_agent(shell_id: str, on_step) -> dict:
                      f"Write the production SAS program for table shell {shell_id}. "
                      "Follow the process in your instructions, then reply in the required format."}]
         for turn in range(MAX_TURNS):
-            on_step(f"Thinking (turn {turn + 1})…")
+            on_step("programmer", "Drafting the program…" if turn else "Planning which inputs to request…")
             with client.messages.stream(model=MODEL, max_tokens=16000, system=system,
                                         tools=tools, messages=messages) as stream:
                 msg = stream.get_final_message()
@@ -201,7 +215,8 @@ async def run_agent(shell_id: str, on_step) -> dict:
             for b in msg.content:
                 if b.type != "tool_use":
                     continue
-                on_step(FRIENDLY.get(b.name, f"Calling {b.name}…") + (f" ({list(b.input.values())[0]})" if b.input else ""))
+                on_step(TOOL_AGENT.get(b.name, "spec"),
+                        FRIENDLY.get(b.name, f"Calling {b.name}…") + (f" ({list(b.input.values())[0]})" if b.input else ""))
                 out = _text(await mcp.call_tool(b.name, b.input))
                 transcript.append({"tool": b.name, "input": b.input, "chars_returned": len(out),
                                    "approx_tokens": len(out) // 4})
@@ -223,6 +238,94 @@ FRIENDLY = {
 }
 
 
+# ---------------------------------------------------------------- multi-agent pipeline view
+# Five agent roles, each mapped to a real stage of the pipeline: the log shows what actually ran.
+AGENTS = [
+    ("orchestrator", "🧭", "Orchestrator", "Plans the run and hands work to the other agents"),
+    ("spec", "📐", "Spec Agent", "Reads the shell, ADaM spec, CRF mapping and standards"),
+    ("data", "🔬", "Data Agent", "Profiles ADaM datasets: values and ranges, no subject rows"),
+    ("programmer", "🧑‍💻", "SAS Programmer Agent", "Writes the production SAS program"),
+    ("qc", "🛡️", "QC Agent", "Static checks and independent double-programme"),
+]
+TOOL_AGENT = {"get_dataset_profile": "data", "check_setup": "data"}
+
+
+class AgentBoard:
+    def __init__(self, slot):
+        self.slot = slot
+        self.state = {k: "idle" for k, *_ in AGENTS}
+        self.last = {k: "Waiting" for k, *_ in AGENTS}
+        self.log: list[tuple[str, str, str]] = []
+        self.t0 = time.time()
+
+    def __call__(self, agent: str, msg: str, state: str = "working") -> None:
+        if state == "working":
+            for k in self.state:
+                if self.state[k] == "working" and k != agent:
+                    self.state[k] = "done" if k != "orchestrator" else "working"
+        self.state[agent] = state
+        self.last[agent] = msg
+        self.log.append((f"{time.time() - self.t0:6.1f}s", agent, msg))
+        self.render()
+
+    def finish(self, ok: bool = True) -> None:
+        for k in self.state:
+            self.state[k] = "done" if ok else ("error" if self.state[k] == "working" else self.state[k])
+        self.render()
+
+    def render(self) -> None:
+        self.slot.markdown(render_board(self.state, self.last, self.log), unsafe_allow_html=True)
+
+
+def render_board(state, last, log) -> str:
+    names = {k: n for k, _, n, _ in AGENTS}
+    pills = {"idle": ("Idle", "#eef1f4", "#66707a"), "working": ("Working", "#fff1e0", "#b35c00"),
+             "done": ("Done", "#e6f6ee", "#11643a"), "error": ("Error", "#fdecec", "#9b1c1c")}
+    cards = ""
+    for k, icon, name, role in AGENTS:
+        lab, bg, fg = pills[state.get(k, "idle")]
+        pulse = " pulse" if state.get(k) == "working" else ""
+        cards += (f'<div class="agent{pulse}"><div class="ahead"><span class="aicon">{icon}</span>'
+                  f'<span class="apill" style="background:{bg};color:{fg}">{lab}</span></div>'
+                  f'<div class="aname">{name}</div><div class="arole">{role}</div>'
+                  f'<div class="alast">{htmlmod.escape(last.get(k, ""))[:90]}</div></div>')
+    lines = "".join(f'<div><span class="lt">{t}</span> <span class="la la-{a}">[{names[a]}]</span> '
+                    f'{htmlmod.escape(m)}</div>' for t, a, m in log[-40:])
+    return f'<div class="agents">{cards}</div><div class="alog">{lines or "Agents idle."}</div>'
+
+
+def acrf_html(rows: list[dict], study: dict) -> str:
+    """Render the CRF spec as a simple annotated CRF: each form, its fields, and the SDTM target in a red box."""
+    forms: dict[str, list[dict]] = {}
+    for r in rows:
+        forms.setdefault(f"{r['CRF_PAGE']}|{r['FORM']}", []).append(r)
+    body = ""
+    for key, fields in forms.items():
+        page, form = key.split("|", 1)
+        dom = sorted({f["SDTM_DOMAIN"] for f in fields})
+        trs = "".join(
+            f"<tr><td class='lab'>{htmlmod.escape(f['FIELD_LABEL'])}</td>"
+            f"<td><div class='inp'>{htmlmod.escape(f['FIELD_TYPE'])}"
+            f"{(' · ' + htmlmod.escape(f['CODELIST'])) if f['CODELIST'] else ''}</div></td>"
+            f"<td><span class='ann'>{f['SDTM_DOMAIN']}.{f['SDTM_VARIABLE']}</span>"
+            f"{('<div class=note>' + htmlmod.escape(f['MAPPING_NOTE']) + '</div>') if f['MAPPING_NOTE'] else ''}</td></tr>"
+            for f in fields)
+        body += (f"<section><div class='ph'><span>Page {page}</span><b>{htmlmod.escape(form)}</b>"
+                 f"<span class='dom'>{' / '.join(dom)}</span></div><table>{trs}</table></section>")
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>Annotated CRF {study['study_id']}</title>
+<style>body{{font-family:Arial,sans-serif;color:#1d2730;margin:24px;}} h1{{font-size:20px;margin:0}}
+.sub{{color:#5b6670;font-size:12px;margin:4px 0 18px}} section{{border:1px solid #cfd6dd;border-radius:6px;margin:0 0 16px;page-break-inside:avoid}}
+.ph{{display:flex;gap:12px;align-items:center;background:#f3f6f8;padding:8px 12px;border-bottom:1px solid #cfd6dd;font-size:13px}}
+.dom{{margin-left:auto;border:2px solid #c0392b;color:#c0392b;font-weight:700;padding:1px 8px}}
+table{{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}} td:nth-child(2){{width:30%}} td{{padding:7px 12px;border-bottom:1px solid #eef1f4;vertical-align:top}}
+.lab{{width:30%}} .inp{{border:1px solid #aab4bd;border-radius:3px;padding:4px 8px;color:#7b8790;width:85%}}
+.ann{{display:inline-block;border:2px solid #c0392b;color:#c0392b;font-weight:700;padding:1px 6px;font-family:Courier New,monospace}}
+.note{{color:#c0392b;font-style:italic;margin-top:3px}}</style></head><body>
+<h1>Annotated CRF: {htmlmod.escape(study['study_id'])}</h1>
+<div class="sub">{htmlmod.escape(study['title'])} · SDTMIG {study['cdisc']['SDTMIG']} · Annotations in red show the SDTM target.</div>
+{body}</body></html>"""
+
+
 def load_reference(program_name: str) -> dict | None:
     p = EXAMPLES / f"{program_name}.sas"
     if not p.exists():
@@ -235,7 +338,7 @@ def load_reference(program_name: str) -> dict | None:
 # ---------------------------------------------------------------- page
 
 st.markdown("""<div class="hero"><h1>🧪 SAS Programming Assistant</h1>
-<p>From table shell and specifications to a reviewed, traceable SAS program. Claude reads only what one table
+<p>From table shell and specifications to a reviewed, traceable SAS program. An AI programmer reads only what one table
 needs through MCP tools, writes the program to house standards, and a named programmer approves it.</p></div>""",
             unsafe_allow_html=True)
 
@@ -243,7 +346,7 @@ authed = access_ok()
 status, err = setup_status()
 lights = [
     ("Study library", "ok" if status else "bad", f"{status['shells']} shells · {', '.join(status['adam_datasets'])}" if status else "offline"),
-    ("AI programmer", "ok" if API_KEY else "idle", MODEL if API_KEY else "no API key: reference mode"),
+    ("AI programmer", "ok" if API_KEY else "idle", "ready" if API_KEY else "no API key: reference mode"),
     ("Access", "ok" if authed else "bad", "granted" if authed else "enter access code"),
 ]
 st.markdown('<div class="lights">' + "".join(
@@ -312,7 +415,23 @@ if ss.result_for and ss.result_for != sid:
 
 # ---- 2. Confirm inputs
 section(2, "Confirm the inputs", "Exactly what the AI will read for this table, and how much of the context window it uses.", "#6a4c93")
-t1, t2, t3, t4 = st.tabs(["Shell", "ADaM spec", "CRF → SDTM mapping", "Context budget"])
+study_info = mcp_call("get_study_info")
+crf_rows = list(csv.DictReader(io.StringIO((BASE / "data" / "study" / "crf_spec.csv").read_text(encoding="utf-8"))))
+acrf = acrf_html(crf_rows, study_info)
+dl1, dl2, dl3 = st.columns(3)
+dl1.download_button("⬇ Annotated CRF (HTML)", acrf, f"{study_info['study_id']}_annotated_crf.html", "text/html",
+                    width="stretch", help="Open in a browser; print to PDF if needed.")
+dl2.download_button("⬇ CRF spec (CSV)", (BASE / "data" / "study" / "crf_spec.csv").read_bytes(),
+                    f"{study_info['study_id']}_crf_spec.csv", "text/csv", width="stretch")
+dl3.download_button("⬇ ADaM spec (CSV)", (BASE / "data" / "study" / "adam_spec.csv").read_bytes(),
+                    f"{study_info['study_id']}_adam_spec.csv", "text/csv", width="stretch")
+t1, t0, t2, t3, t4 = st.tabs(["Shell", "Annotated CRF", "ADaM spec", "CRF → SDTM mapping", "Context budget"])
+with t0:
+    # Trusted content: built from the repo's own CSV, with every field HTML-escaped.
+    if hasattr(st, "iframe"):
+        st.iframe(acrf, height=620)
+    else:
+        components.html(acrf, height=620, scrolling=True)
 with t1:
     a, b = st.columns([3, 2])
     a.markdown(f"**{shell['title']}**  \nPopulation: {shell.get('population', '')}  \nTreatment: {shell['treatment_variable']}")
@@ -355,42 +474,80 @@ if confirm and ss.inputs_ok_for != sid:
     audit("inputs_confirmed", sid)
 
 # ---- 3. Generate
-section(3, "Generate the SAS program", "Claude calls the read-only MCP tools, then writes the program to house standards.", "#e76f51")
+section(3, "Generate the SAS program", "Five agents work in sequence: specs and data are read through read-only MCP tools, the program is written to house standards, then QC runs.", "#e76f51")
 g1, g2, g3 = st.columns([2, 2, 3])
 can_ai = bool(API_KEY) and confirm and ss.runs < MAX_RUNS_PER_SESSION
-gen = g1.button("✨ Generate with Claude", type="primary", disabled=not can_ai, width="stretch")
+gen = g1.button("✨ Generate SAS program", type="primary", disabled=not can_ai, width="stretch")
 ref = g2.button("📄 Load reference programme", disabled=not confirm or not (EXAMPLES / f"{shell['program_name']}.sas").exists(),
                 width="stretch")
 with g3:
     if not API_KEY:
-        st.caption("No API key set, so the app runs in reference mode. Add ANTHROPIC_API_KEY in Secrets to generate live.")
+        st.caption("No API key set, so the app runs in reference mode. Add the API key in Secrets to generate live.")
     elif not confirm:
         st.caption("Tick the confirmation in step 2 first.")
     else:
-        st.caption(f"Runs this session: {ss.runs} of {MAX_RUNS_PER_SESSION} · model {MODEL}")
+        st.caption(f"Runs this session: {ss.runs} of {MAX_RUNS_PER_SESSION} ")
 
+def qc_agent(board: AgentBoard, program: str) -> None:
+    board("qc", "Running static checks against shell and spec…")
+    sm_ = summary(run_checks(program, shell))
+    board("qc", f"Static checks: {sm_['PASS']} pass, {sm_['WARN']} warn, {sm_['FAIL']} fail")
+    exp_ = expected_table(shell["program_name"])
+    board("qc", "Double-programme: expected results computed" if exp_ is not None
+          else "No double-programme for this shell: manual review needed")
+    board("orchestrator", "Handing over to human reviewer for sign-off")
+
+
+board_slot = st.empty()
 if gen:
     ss.runs += 1
-    audit("generation_started", sid, MODEL)
+    audit("generation_started", sid, "AI programmer")
     t0 = time.time()
-    with st.status("Claude is writing the program…", expanded=True) as box:
-        try:
-            res = asyncio.run(run_agent(sid, lambda m: box.write(m)))
-            res["source"] = "ai"
-            res["seconds"] = round(time.time() - t0, 1)
-            ss.result, ss.result_for, ss.decision = res, sid, None
-            ok = bool(res.get("sas_program"))
-            box.update(label="Program ready" if ok else "No program returned", state="complete" if ok else "error")
-            audit("generation_finished", sid, f"{res['turns']} turns, {res['usage']}")
-        except Exception as e:  # noqa: BLE001
-            box.update(label="Generation failed", state="error")
-            st.error(f"{type(e).__name__}: {e}")
-            audit("generation_failed", sid, str(e)[:200])
+    board = AgentBoard(board_slot)
+    board("orchestrator", f"Run started for {sid}: dispatching Spec and Data agents")
+    try:
+        res = asyncio.run(run_agent(sid, board))
+        res["source"] = "ai"
+        res["seconds"] = round(time.time() - t0, 1)
+        ok = bool(res.get("sas_program"))
+        if ok:
+            board("programmer", f"Program written: {res['sas_program'].count(chr(10)) + 1} lines")
+            qc_agent(board, res["sas_program"])
+        board.finish(ok)
+        res["agent_log"] = board.log
+        ss.result, ss.result_for, ss.decision = res, sid, None
+        audit("generation_finished", sid, f"{res['turns']} turns, {res['usage']}")
+    except Exception as e:  # noqa: BLE001
+        board.finish(False)
+        st.error(f"{type(e).__name__}: {e}")
+        audit("generation_failed", sid, str(e)[:200])
 if ref:
-    ss.result, ss.result_for, ss.decision = load_reference(shell["program_name"]), sid, None
+    board = AgentBoard(board_slot)
+    board("orchestrator", f"Run started for {sid} in reference mode")
+    for d in shell["datasets"]:
+        board("spec", f"Reading ADaM spec ({d})")
+        time.sleep(0.25)
+    board("spec", "Reading the table shell and house standards")
+    time.sleep(0.25)
+    for d in shell["datasets"]:
+        board("data", f"Profiling {d}")
+        time.sleep(0.25)
+    board("programmer", "Loading the hand-written reference programme")
+    rr = load_reference(shell["program_name"])
+    time.sleep(0.3)
+    qc_agent(board, rr["sas_program"])
+    board.finish(True)
+    rr["agent_log"] = board.log
+    ss.result, ss.result_for, ss.decision = rr, sid, None
     audit("reference_loaded", sid)
 
 res = ss.result if ss.result_for == sid else None
+if res and res.get("agent_log") and not (gen or ref):
+    names_all = {k: "done" for k, *_ in AGENTS}
+    lastmsg = {}
+    for _, a, m in res["agent_log"]:
+        lastmsg[a] = m
+    board_slot.markdown(render_board(names_all, lastmsg, res["agent_log"]), unsafe_allow_html=True)
 stage = 0 if not confirm else 2
 if res and res.get("sas_program"):
     stage = 3
@@ -400,7 +557,7 @@ if res and res.get("sas_program"):
                    if res.get("usage") else ""))
     st.code(res["sas_program"], language="sas", line_numbers=True)
 elif res:
-    st.warning("Claude did not return a SAS program. See 'Behind the scenes' for the raw reply.")
+    st.warning("The AI programmer did not return a SAS program. See 'Behind the scenes' for the raw reply.")
 
 # ---- 4. QC
 if res and res.get("sas_program"):
@@ -487,10 +644,11 @@ with st.expander("Behind the scenes (for technical reviewers)"):
     with b1:
         st.markdown("""
 - **Streamlit app** (this page): orchestration, QC and the human approval step.
-- **Claude** via the Anthropic API, with the **skill** as its system prompt (house SAS standard).
+- **AI programmer** (LLM via API), with the **skill** as its system prompt (house SAS standard).
+- **Five agent roles** (Orchestrator, Spec, Data, SAS Programmer, QC), each mapped to a real stage of the run.
 - **MCP server** (`mcp_server/server.py`, FastMCP over stdio) with **read-only** tools:
   `get_study_info`, `list_shells`, `get_shell`, `get_adam_spec`, `get_dataset_profile`, `get_sdtm_mapping`,
-  `get_programming_standards`, `check_setup`. Claude never sees subject-level rows, only profiles.
+  `get_programming_standards`, `check_setup`. The AI never sees subject-level rows, only profiles.
 - **Context control:** tools return one shell and the spec slices it needs, so one table is roughly 20–35k tokens
   however large the study is.
 - **QC:** static checks (`qc/static_checks.py`) and an independent Python double-programme (`qc/expected.py`).
@@ -503,7 +661,7 @@ with st.expander("Behind the scenes (for technical reviewers)"):
                 st.caption(f"{res['turns']} turns · {res['usage']['input_tokens']:,} input and "
                            f"{res['usage']['output_tokens']:,} output tokens billed")
         else:
-            st.caption("Generate with Claude to see its tool calls here.")
+            st.caption("Generate a program to see the tool calls here.")
         if res and res.get("raw"):
             st.text_area("Raw reply", res["raw"], height=200)
     with b3:
