@@ -1,0 +1,63 @@
+DATASET,VARIABLE,LABEL,TYPE,LENGTH,CODELIST_OR_FORMAT,SOURCE_DERIVATION
+ADSL,STUDYID,Study Identifier,Char,9,,DM.STUDYID
+ADSL,USUBJID,Unique Subject Identifier,Char,20,,DM.USUBJID
+ADSL,SUBJID,Subject Identifier for the Study,Char,7,,DM.SUBJID
+ADSL,SITEID,Study Site Identifier,Char,3,,DM.SITEID
+ADSL,AGE,Age,Num,8,,DM.AGE
+ADSL,AGEU,Age Units,Char,5,YEARS,DM.AGEU
+ADSL,AGEGR1,Pooled Age Group 1,Char,4,<65; >=65,AGE<65 -> '<65' else '>=65'
+ADSL,AGEGR1N,Pooled Age Group 1 (N),Num,8,1; 2,1='<65' 2='>=65'
+ADSL,SEX,Sex,Char,1,M; F,DM.SEX
+ADSL,RACE,Race,Char,40,RACE,DM.RACE
+ADSL,ETHNIC,Ethnicity,Char,30,ETHNIC,DM.ETHNIC
+ADSL,ARM,Description of Planned Arm,Char,20,,DM.ARM
+ADSL,TRT01P,Planned Treatment for Period 01,Char,20,Placebo; ZX-101 10 mg; ZX-101 20 mg,DM.ARM
+ADSL,TRT01PN,Planned Treatment for Period 01 (N),Num,8,1; 2; 3,1=Placebo 2=ZX-101 10 mg 3=ZX-101 20 mg
+ADSL,TRT01A,Actual Treatment for Period 01,Char,20,Placebo; ZX-101 10 mg; ZX-101 20 mg,DM.ACTARM; blank if never dosed
+ADSL,TRT01AN,Actual Treatment for Period 01 (N),Num,8,1; 2; 3,As TRT01PN for TRT01A
+ADSL,RANDFL,Randomized Population Flag,Char,1,Y; N,Y if DS has DSDECOD='RANDOMIZED'
+ADSL,ITTFL,Intent-To-Treat Population Flag,Char,1,Y; N,Y if RANDFL='Y'
+ADSL,SAFFL,Safety Population Flag,Char,1,Y; N,Y if subject received at least one dose (EX)
+ADSL,RANDDT,Date of Randomization,Num,8,DATE9.,DS.DSSTDTC where DSDECOD='RANDOMIZED'
+ADSL,TRTSDT,Date of First Exposure to Treatment,Num,8,DATE9.,Min EX.EXSTDTC
+ADSL,TRTEDT,Date of Last Exposure to Treatment,Num,8,DATE9.,Max EX.EXENDTC
+ADSL,EOSSTT,End of Study Status,Char,12,COMPLETED; DISCONTINUED,DS disposition event
+ADSL,HEIGHTBL,Baseline Height (cm),Num,8,,VS HEIGHT at screening
+ADSL,WEIGHTBL,Baseline Weight (kg),Num,8,,VS WEIGHT last value on or before TRTSDT
+ADSL,BMIBL,Baseline BMI (kg/m2),Num,8,,WEIGHTBL / (HEIGHTBL/100)**2
+ADAE,STUDYID,Study Identifier,Char,9,,AE.STUDYID
+ADAE,USUBJID,Unique Subject Identifier,Char,20,,AE.USUBJID
+ADAE,AESEQ,Sequence Number,Num,8,,AE.AESEQ
+ADAE,TRT01A,Actual Treatment for Period 01,Char,20,,ADSL.TRT01A
+ADAE,TRT01AN,Actual Treatment for Period 01 (N),Num,8,,ADSL.TRT01AN
+ADAE,SAFFL,Safety Population Flag,Char,1,Y; N,ADSL.SAFFL
+ADAE,AETERM,Reported Term for the Adverse Event,Char,200,,AE.AETERM
+ADAE,AEDECOD,Dictionary-Derived Term,Char,200,MedDRA PT,AE.AEDECOD
+ADAE,AEBODSYS,Body System or Organ Class,Char,200,MedDRA SOC,AE.AEBODSYS
+ADAE,AESEV,Severity/Intensity,Char,8,MILD; MODERATE; SEVERE,AE.AESEV
+ADAE,ASEVN,Analysis Severity/Intensity (N),Num,8,1; 2; 3,1=MILD 2=MODERATE 3=SEVERE
+ADAE,AESER,Serious Event,Char,1,Y; N,AE.AESER
+ADAE,AREL,Analysis Causality,Char,11,NOT RELATED; RELATED,AE.AEREL
+ADAE,ASTDT,Analysis Start Date,Num,8,DATE9.,AE.AESTDTC with partial-date imputation (first day of month / Jan 1)
+ADAE,ASTDY,Analysis Start Relative Day,Num,8,,ASTDT - ADSL.TRTSDT (+1 if on/after TRTSDT)
+ADAE,TRTEMFL,Treatment Emergent Analysis Flag,Char,1,Y; N,Y if ASTDT >= ADSL.TRTSDT
+ADLB,STUDYID,Study Identifier,Char,9,,LB.STUDYID
+ADLB,USUBJID,Unique Subject Identifier,Char,20,,LB.USUBJID
+ADLB,TRT01A,Actual Treatment for Period 01,Char,20,,ADSL.TRT01A
+ADLB,TRT01AN,Actual Treatment for Period 01 (N),Num,8,,ADSL.TRT01AN
+ADLB,SAFFL,Safety Population Flag,Char,1,Y; N,ADSL.SAFFL
+ADLB,PARAMCD,Parameter Code,Char,8,ALT; AST; BILI; CREAT,LB.LBTESTCD
+ADLB,PARAM,Parameter,Char,40,,LBTEST + (unit)
+ADLB,PARAMN,Parameter (N),Num,8,1=ALT 2=AST 3=BILI 4=CREAT,Display order
+ADLB,AVISIT,Analysis Visit,Char,10,Baseline; Week 2; Week 4; Week 8; Week 12,Visit windowing per SAP 9.2
+ADLB,AVISITN,Analysis Visit (N),Num,8,0; 2; 4; 8; 12,
+ADLB,ADY,Analysis Relative Day,Num,8,,
+ADLB,AVAL,Analysis Value,Num,8,,LB.LBSTRESN
+ADLB,BASE,Baseline Value,Num,8,,AVAL where ABLFL='Y'
+ADLB,CHG,Change from Baseline,Num,8,,AVAL - BASE (post-baseline only)
+ADLB,ANRLO,Analysis Normal Range Lower Limit,Num,8,,LB.LBSTNRLO
+ADLB,ANRHI,Analysis Normal Range Upper Limit,Num,8,,LB.LBSTNRHI
+ADLB,ANRIND,Analysis Reference Range Indicator,Char,6,LOW; NORMAL; HIGH,Compare AVAL to ANRLO/ANRHI
+ADLB,BNRIND,Baseline Reference Range Indicator,Char,6,LOW; NORMAL; HIGH,ANRIND where ABLFL='Y'
+ADLB,ABLFL,Baseline Record Flag,Char,1,Y,Last non-missing value on or before TRTSDT
+ADLB,ANL01FL,Analysis Flag 01,Char,1,Y,Record selected for analysis after visit windowing

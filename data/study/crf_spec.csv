@@ -1,0 +1,27 @@
+CRF_PAGE,FORM,FIELD_NAME,FIELD_LABEL,FIELD_TYPE,CODELIST,SDTM_DOMAIN,SDTM_VARIABLE,MAPPING_NOTE
+1,Demographics,BRTHDAT,Date of birth,Date,,DM,BRTHDTC,ISO 8601. Year only collected in some sites.
+1,Demographics,AGE,Age at informed consent,Integer,,DM,AGE,AGEU='YEARS'
+1,Demographics,SEX,Sex,Radio,SEX (M/F),DM,SEX,
+1,Demographics,RACE,Race,Checkbox,RACE,DM,RACE,More than one box ticked -> 'MULTIPLE'; individual races to SUPPDM.RACEn
+1,Demographics,ETHNIC,Ethnicity,Radio,ETHNIC,DM,ETHNIC,
+2,Randomisation,RANDDAT,Date of randomisation,Date,,DS,DSSTDTC,DSDECOD='RANDOMIZED'; DSCAT='PROTOCOL MILESTONE'
+2,Randomisation,RANDARM,Randomised treatment,Derived (IxRS),ARM,DM,ARM,ARMCD from IxRS transfer
+3,Vital Signs,HEIGHT,Height,Numeric,cm,VS,VSORRES,VSTESTCD='HEIGHT'; screening only
+3,Vital Signs,WEIGHT,Weight,Numeric,kg,VS,VSORRES,VSTESTCD='WEIGHT'
+3,Vital Signs,VSDAT,Date of assessment,Date,,VS,VSDTC,
+4,Study Drug Administration,EXSTDAT,First dose date,Date,,EX,EXSTDTC,
+4,Study Drug Administration,EXENDAT,Last dose date,Date,,EX,EXENDTC,
+4,Study Drug Administration,EXKIT,Kit dispensed,Text,,EX,EXTRT,Kit -> actual treatment via IxRS unblinding file (drives DM.ACTARM)
+5,Adverse Events,AETERM,Adverse event (verbatim),Text,,AE,AETERM,Coded with MedDRA v28.1 -> AEDECOD (PT) and AEBODSYS (SOC)
+5,Adverse Events,AESTDAT,Start date,Date,,AE,AESTDTC,Partial dates allowed
+5,Adverse Events,AEENDAT,End date,Date,,AE,AEENDTC,
+5,Adverse Events,AESEV,Severity,Radio,AESEV (MILD/MODERATE/SEVERE),AE,AESEV,
+5,Adverse Events,AESER,Serious,Radio,NY,AE,AESER,
+5,Adverse Events,AEREL,Relationship to study drug,Radio,REL (NOT RELATED/RELATED),AE,AEREL,
+5,Adverse Events,AEACN,Action taken with study drug,Radio,ACN,AE,AEACN,
+6,Laboratory (central),LBDAT,Sample date,Date,,LB,LBDTC,Central lab transfer; CRF holds date/time only
+6,Laboratory (central),LBTESTCD,Test,Derived (lab transfer),LBTESTCD,LB,LBTESTCD,ALT AST BILI CREAT in scope
+6,Laboratory (central),LBORRES,Result,Numeric,,LB,LBORRES,Standardised to LBSTRESN in SI units
+6,Laboratory (central),LBORNRLO,Normal range low,Numeric,,LB,LBSTNRLO,
+6,Laboratory (central),LBORNRHI,Normal range high,Numeric,,LB,LBSTNRHI,
+7,End of Study,DSDECOD,Study completion status,Radio,NCOMPLT,DS,DSDECOD,DSCAT='DISPOSITION EVENT'

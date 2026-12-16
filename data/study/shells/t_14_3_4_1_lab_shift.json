@@ -1,0 +1,26 @@
+{
+  "shell_id": "T-14.3.4.1",
+  "program_name": "t_14_3_4_1_lab_shift",
+  "title": "Table 14.3.4.1 Shift from Baseline to Worst Post-Baseline Value in Liver Parameters",
+  "population": "Safety Analysis Set",
+  "population_filter": "ADLB.SAFFL = 'Y' and ADLB.ANL01FL = 'Y'; parameters PARAMCD in ('ALT','AST','BILI')",
+  "treatment_variable": "TRT01A / TRT01AN (actual treatment)",
+  "columns": ["Placebo", "ZX-101 10 mg", "ZX-101 20 mg"],
+  "big_n": "Column header N from ADSL (SAFFL='Y'). Within each parameter, the denominator for percentages is the number of subjects with a baseline value and at least one post-baseline value in that treatment group (shown as row 'n').",
+  "datasets": ["ADSL", "ADLB"],
+  "rows": [
+    {"block": "Parameter", "variable": "PARAM", "order_by": "PARAMN", "type": "page_by_or_block"},
+    {"block": "Baseline category", "variable": "BNRIND", "levels": ["LOW", "NORMAL", "HIGH"], "type": "row"},
+    {"block": "Worst post-baseline category", "variable": "ANRIND", "levels": ["LOW", "NORMAL", "HIGH"], "type": "sub-column within each treatment"}
+  ],
+  "worst_rule": "Worst post-baseline = among records with AVISITN > 0: HIGH if any HIGH, else LOW if any LOW, else NORMAL.",
+  "baseline_rule": "Baseline category is BNRIND from the record with ABLFL='Y'. Subjects without baseline or without any post-baseline value are excluded.",
+  "percent_rule": "n (%) with the parameter- and treatment-specific n as denominator, one decimal place. Show all 3 x 3 cells, including zeros.",
+  "mock": "Parameter                  Placebo (N=xx)                  ZX-101 10 mg (N=xx)            ZX-101 20 mg (N=xx)\n  Baseline       Worst post-baseline: LOW  NORMAL  HIGH  |  LOW  NORMAL  HIGH  |  LOW  NORMAL  HIGH\nAlanine Aminotransferase (U/L)\n  n                         xx                               xx                              xx\n  LOW                       x (x.x)  xx (xx.x)  x (x.x)  ...\n  NORMAL                    ...\n  HIGH                      ...",
+  "footnotes": [
+    "Categories are based on the central laboratory normal range: LOW < lower limit, HIGH > upper limit.",
+    "Worst post-baseline: HIGH takes precedence over LOW, LOW over NORMAL.",
+    "n = subjects with a baseline and at least one post-baseline value; percentages are based on n."
+  ],
+  "output": "RTF, landscape, Courier New 8pt, file t_14_3_4_1_lab_shift.rtf"
+}

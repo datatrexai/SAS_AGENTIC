@@ -1,0 +1,27 @@
+{
+  "shell_id": "T-14.3.1.2",
+  "program_name": "t_14_3_1_2_ae_soc_pt",
+  "title": "Table 14.3.1.2 Treatment-Emergent Adverse Events by System Organ Class and Preferred Term",
+  "population": "Safety Analysis Set",
+  "population_filter": "ADSL.SAFFL = 'Y' for the denominator; ADAE.SAFFL = 'Y' and ADAE.TRTEMFL = 'Y' for events",
+  "treatment_variable": "TRT01A / TRT01AN (actual treatment)",
+  "columns": ["Placebo", "ZX-101 10 mg", "ZX-101 20 mg", "Total"],
+  "big_n": "Column header N from ADSL (SAFFL='Y'), not from ADAE: subjects with no adverse events must count in the denominator",
+  "datasets": ["ADSL", "ADAE"],
+  "rows": [
+    {"block": "Subjects with at least one TEAE", "type": "subject_count", "rule": "Count unique USUBJID with any TEAE"},
+    {"block": "System Organ Class", "variable": "AEBODSYS", "type": "subject_count", "rule": "Unique USUBJID per SOC"},
+    {"block": "  Preferred Term", "variable": "AEDECOD", "type": "subject_count", "rule": "Unique USUBJID per PT within SOC, indented under its SOC"}
+  ],
+  "sort_order": "SOC by descending frequency in the Total column, then alphabetically; PT within SOC by descending Total frequency, then alphabetically.",
+  "counting_rule": "A subject with more than one event in the same SOC or PT is counted once in that row.",
+  "percent_rule": "n (%) with column big N as denominator, one decimal place. Zero counts shown as 0.",
+  "mock": "System Organ Class                        Placebo     ZX-101 10 mg  ZX-101 20 mg  Total\n  Preferred Term                          (N=xx)      (N=xx)        (N=xx)        (N=xxx)\nSubjects with at least one TEAE           xx (xx.x)   xx (xx.x)     xx (xx.x)     xxx (xx.x)\n\nGastrointestinal disorders                xx (xx.x)   xx (xx.x)     xx (xx.x)     xxx (xx.x)\n  Nausea                                  xx (xx.x)   xx (xx.x)     xx (xx.x)     xxx (xx.x)\n  Diarrhoea                               xx (xx.x)   ...\n\nNervous system disorders                  ...",
+  "footnotes": [
+    "TEAE = treatment-emergent adverse event (start on or after first dose of study drug).",
+    "MedDRA version 28.1. A subject is counted once per SOC and once per PT.",
+    "N = number of subjects in the Safety Analysis Set; percentages are based on N.",
+    "SOCs and PTs are sorted by descending frequency in the Total column."
+  ],
+  "output": "RTF, landscape, Courier New 9pt, file t_14_3_1_2_ae_soc_pt.rtf"
+}

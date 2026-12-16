@@ -1,0 +1,167 @@
+STUDYID,USUBJID,AESEQ,TRT01A,TRT01AN,SAFFL,AETERM,AEDECOD,AEBODSYS,AESEV,ASEVN,AESER,AREL,ASTDT,ASTDY,TRTEMFL
+ZX101-301,ZX101-301-202-003,1,ZX-101 20 mg,3,Y,SKIN RASH,Rash,Skin and subcutaneous tissue disorders,MODERATE,2,N,NOT RELATED,2025-05-11,-6,N
+ZX101-301,ZX101-301-202-003,2,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MILD,1,N,RELATED,2025-07-17,62,Y
+ZX101-301,ZX101-301-101-006,1,ZX-101 20 mg,3,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-06-11,53,Y
+ZX101-301,ZX101-301-101-006,2,ZX-101 20 mg,3,Y,ITCHING,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-06-20,62,Y
+ZX101-301,ZX101-301-101-007,1,Placebo,1,Y,UPPER RESPIRATORY INFECTION,Upper respiratory tract infection,Infections and infestations,MILD,1,N,NOT RELATED,2025-08-29,71,Y
+ZX101-301,ZX101-301-202-008,1,ZX-101 10 mg,2,Y,DIZZINESS,Dizziness,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-06-23,5,Y
+ZX101-301,ZX101-301-301-011,1,ZX-101 10 mg,2,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-09-05,5,Y
+ZX101-301,ZX101-301-301-011,2,ZX-101 10 mg,2,Y,LOWER BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MODERATE,2,N,RELATED,2025-09-16,16,Y
+ZX101-301,ZX101-301-301-012,1,ZX-101 20 mg,3,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-08-07,69,Y
+ZX101-301,ZX101-301-301-012,2,ZX-101 20 mg,3,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-05-30,-1,N
+ZX101-301,ZX101-301-301-012,3,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MODERATE,2,N,NOT RELATED,2025-06-12,13,Y
+ZX101-301,ZX101-301-202-013,1,Placebo,1,Y,SKIN RASH,Rash,Skin and subcutaneous tissue disorders,MODERATE,2,N,NOT RELATED,2025-06-04,30,Y
+ZX101-301,ZX101-301-101-014,1,ZX-101 10 mg,2,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-04-02,34,Y
+ZX101-301,ZX101-301-301-015,1,ZX-101 20 mg,3,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-06-13,64,Y
+ZX101-301,ZX101-301-301-015,2,ZX-101 20 mg,3,Y,NAUSEA,Nausea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-05-14,34,Y
+ZX101-301,ZX101-301-301-015,3,ZX-101 20 mg,3,Y,ALT INCREASED,Alanine aminotransferase increased,Investigations,MILD,1,N,NOT RELATED,2025-04-16,6,Y
+ZX101-301,ZX101-301-301-015,4,ZX-101 20 mg,3,Y,ELEVATED ALT,Alanine aminotransferase increased,Investigations,MODERATE,2,N,RELATED,2025-05-17,37,Y
+ZX101-301,ZX101-301-202-016,1,Placebo,1,Y,PRURITUS,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-09-21,4,Y
+ZX101-301,ZX101-301-103-020,1,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-09-16,48,Y
+ZX101-301,ZX101-301-103-020,2,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-09-22,54,Y
+ZX101-301,ZX101-301-202-021,1,ZX-101 20 mg,3,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-07-04,46,Y
+ZX101-301,ZX101-301-202-024,1,ZX-101 20 mg,3,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,MODERATE,2,N,RELATED,2025-05-06,43,Y
+ZX101-301,ZX101-301-101-026,1,ZX-101 10 mg,2,Y,UPPER RESPIRATORY INFECTION,Upper respiratory tract infection,Infections and infestations,MILD,1,N,RELATED,2025-04-26,47,Y
+ZX101-301,ZX101-301-202-027,1,ZX-101 20 mg,3,Y,headache,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-09-22,57,Y
+ZX101-301,ZX101-301-202-027,2,ZX-101 20 mg,3,Y,DIZZY,Dizziness,Nervous system disorders,MILD,1,N,RELATED,2025-09-11,46,Y
+ZX101-301,ZX101-301-103-028,1,Placebo,1,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,NOT RELATED,2025-09-23,1,Y
+ZX101-301,ZX101-301-102-029,1,ZX-101 10 mg,2,Y,UPPER ABDOMINAL PAIN,Abdominal pain upper,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-04-03,44,Y
+ZX101-301,ZX101-301-301-031,1,Placebo,1,Y,ITCHING,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-06-24,37,Y
+ZX101-301,ZX101-301-201-032,1,ZX-101 10 mg,2,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-04-01,22,Y
+ZX101-301,ZX101-301-201-032,2,ZX-101 10 mg,2,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MODERATE,2,N,NOT RELATED,2025-03-14,4,Y
+ZX101-301,ZX101-301-201-032,3,ZX-101 10 mg,2,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,RELATED,2025-04-16,37,Y
+ZX101-301,ZX101-301-202-033,1,ZX-101 20 mg,3,Y,DIZZINESS,Dizziness,Nervous system disorders,SEVERE,3,N,RELATED,2025-08-30,65,Y
+ZX101-301,ZX101-301-202-033,2,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MILD,1,N,NOT RELATED,2025-08-15,50,Y
+ZX101-301,ZX101-301-102-035,1,ZX-101 10 mg,2,Y,NAUSEA,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-09-26,-1,N
+ZX101-301,ZX101-301-102-036,1,ZX-101 20 mg,3,Y,UPPER ABDOMINAL PAIN,Abdominal pain upper,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-11-12,62,Y
+ZX101-301,ZX101-301-102-036,2,ZX-101 20 mg,3,Y,STOMACH ACHE,Abdominal pain upper,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-09-06,-6,N
+ZX101-301,ZX101-301-102-036,3,ZX-101 20 mg,3,Y,ALT INCREASED,Alanine aminotransferase increased,Investigations,MILD,1,N,NOT RELATED,2025-11-07,57,Y
+ZX101-301,ZX101-301-102-036,4,ZX-101 20 mg,3,Y,ELEVATED ALT,Alanine aminotransferase increased,Investigations,MILD,1,N,NOT RELATED,2025-10-22,41,Y
+ZX101-301,ZX101-301-102-036,5,ZX-101 20 mg,3,Y,FATIGUE,Fatigue,General disorders and administration site conditions,MILD,1,N,RELATED,2025-10-29,48,Y
+ZX101-301,ZX101-301-201-037,1,Placebo,1,Y,headache,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-06-21,56,Y
+ZX101-301,ZX101-301-201-037,2,Placebo,1,Y,headache,Headache,Nervous system disorders,MILD,1,N,NOT RELATED,2025-04-27,1,Y
+ZX101-301,ZX101-301-301-038,1,ZX-101 10 mg,2,Y,headache,Headache,Nervous system disorders,MODERATE,2,N,RELATED,2025-10-23,42,Y
+ZX101-301,ZX101-301-301-040,1,Placebo,1,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-06-27,49,Y
+ZX101-301,ZX101-301-301-040,2,Placebo,1,Y,URTI,Upper respiratory tract infection,Infections and infestations,SEVERE,3,Y,NOT RELATED,2025-05-10,1,Y
+ZX101-301,ZX101-301-101-042,1,ZX-101 20 mg,3,Y,DIZZY,Dizziness,Nervous system disorders,MILD,1,N,RELATED,2025-03-31,21,Y
+ZX101-301,ZX101-301-102-043,1,ZX-101 10 mg,2,Y,DIARRHEA,Diarrhoea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-11-05,48,Y
+ZX101-301,ZX101-301-301-045,1,ZX-101 20 mg,3,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-11-03,63,Y
+ZX101-301,ZX101-301-101-047,1,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-07-03,1,Y
+ZX101-301,ZX101-301-101-047,2,ZX-101 10 mg,2,Y,HEAD ACHE,Headache,Nervous system disorders,MILD,1,N,NOT RELATED,2025-07-08,6,Y
+ZX101-301,ZX101-301-101-047,3,ZX-101 10 mg,2,Y,URTI,Upper respiratory tract infection,Infections and infestations,MILD,1,N,RELATED,2025-07-30,28,Y
+ZX101-301,ZX101-301-301-048,1,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MODERATE,2,N,NOT RELATED,2025-07-03,23,Y
+ZX101-301,ZX101-301-103-050,1,ZX-101 10 mg,2,Y,headache,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-10-07,18,Y
+ZX101-301,ZX101-301-103-050,2,ZX-101 10 mg,2,Y,headache,Headache,Nervous system disorders,MILD,1,N,NOT RELATED,2025-10-21,32,Y
+ZX101-301,ZX101-301-102-051,1,ZX-101 20 mg,3,Y,DIZZY,Dizziness,Nervous system disorders,MILD,1,N,NOT RELATED,2025-08-01,4,Y
+ZX101-301,ZX101-301-202-053,1,ZX-101 10 mg,2,Y,URTI,Upper respiratory tract infection,Infections and infestations,MILD,1,N,NOT RELATED,2025-06-27,40,Y
+ZX101-301,ZX101-301-202-053,2,ZX-101 10 mg,2,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MILD,1,N,RELATED,2025-06-08,21,Y
+ZX101-301,ZX101-301-202-053,3,ZX-101 10 mg,2,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MODERATE,2,N,NOT RELATED,2025-07-04,47,Y
+ZX101-301,ZX101-301-202-054,1,ZX-101 20 mg,3,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-05-22,24,Y
+ZX101-301,ZX101-301-101-056,1,ZX-101 10 mg,2,Y,NAUSEA,Nausea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-07-22,23,Y
+ZX101-301,ZX101-301-101-056,2,ZX-101 10 mg,2,Y,NAUSEA,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-09-08,71,Y
+ZX101-301,ZX101-301-101-056,3,ZX-101 10 mg,2,Y,UPPER RESPIRATORY INFECTION,Upper respiratory tract infection,Infections and infestations,MODERATE,2,N,NOT RELATED,2025-07-07,8,Y
+ZX101-301,ZX101-301-301-057,1,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MODERATE,2,N,NOT RELATED,2025-07-09,50,Y
+ZX101-301,ZX101-301-103-059,1,ZX-101 10 mg,2,Y,SKIN RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-05-10,74,Y
+ZX101-301,ZX101-301-102-060,1,ZX-101 20 mg,3,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-08-29,36,Y
+ZX101-301,ZX101-301-101-061,1,Placebo,1,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-07-14,13,Y
+ZX101-301,ZX101-301-101-061,2,Placebo,1,Y,UPPER RESPIRATORY INFECTION,Upper respiratory tract infection,Infections and infestations,MILD,1,N,RELATED,2025-08-12,42,Y
+ZX101-301,ZX101-301-101-061,3,Placebo,1,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MODERATE,2,N,RELATED,2025-07-01,-1,N
+ZX101-301,ZX101-301-101-061,4,Placebo,1,Y,LOWER BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MODERATE,2,N,NOT RELATED,2025-08-25,55,Y
+ZX101-301,ZX101-301-201-062,1,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-04-30,33,Y
+ZX101-301,ZX101-301-201-062,2,ZX-101 10 mg,2,Y,ITCHING,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-04-24,27,Y
+ZX101-301,ZX101-301-102-063,1,ZX-101 20 mg,3,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-04-19,49,Y
+ZX101-301,ZX101-301-102-063,2,ZX-101 20 mg,3,Y,DIZZINESS,Dizziness,Nervous system disorders,MILD,1,N,RELATED,2025-05-21,81,Y
+ZX101-301,ZX101-301-102-063,3,ZX-101 20 mg,3,Y,DIZZINESS,Dizziness,Nervous system disorders,MODERATE,2,N,RELATED,2025-05-21,81,Y
+ZX101-301,ZX101-301-301-064,1,Placebo,1,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-06-17,48,Y
+ZX101-301,ZX101-301-301-065,1,ZX-101 10 mg,2,Y,FATIGUE,Fatigue,General disorders and administration site conditions,MILD,1,N,NOT RELATED,2025-07-13,22,Y
+ZX101-301,ZX101-301-301-065,2,ZX-101 10 mg,2,Y,BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MILD,1,N,NOT RELATED,2025-08-11,51,Y
+ZX101-301,ZX101-301-301-065,3,ZX-101 10 mg,2,Y,BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MILD,1,N,RELATED,2025-06-26,5,Y
+ZX101-301,ZX101-301-201-066,1,ZX-101 20 mg,3,Y,headache,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-04-17,19,Y
+ZX101-301,ZX101-301-201-066,2,ZX-101 20 mg,3,Y,BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MILD,1,N,NOT RELATED,2025-03-26,-4,N
+ZX101-301,ZX101-301-201-067,1,Placebo,1,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,RELATED,2025-08-13,8,Y
+ZX101-301,ZX101-301-103-068,1,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-06-25,30,Y
+ZX101-301,ZX101-301-103-068,2,ZX-101 10 mg,2,Y,headache,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-07-10,45,Y
+ZX101-301,ZX101-301-101-069,1,ZX-101 20 mg,3,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-10-06,59,Y
+ZX101-301,ZX101-301-101-069,2,ZX-101 20 mg,3,Y,FEELING SICK,Nausea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-10-26,79,Y
+ZX101-301,ZX101-301-101-069,3,ZX-101 20 mg,3,Y,HEAD ACHE,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-10-17,70,Y
+ZX101-301,ZX101-301-101-069,4,ZX-101 20 mg,3,Y,DIZZINESS,Dizziness,Nervous system disorders,MILD,1,N,RELATED,2025-09-14,37,Y
+ZX101-301,ZX101-301-101-069,5,ZX-101 20 mg,3,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-10-04,57,Y
+ZX101-301,ZX101-301-101-069,6,ZX-101 20 mg,3,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-08-21,13,Y
+ZX101-301,ZX101-301-103-071,1,ZX-101 10 mg,2,Y,UPPER ABDOMINAL PAIN,Abdominal pain upper,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-09-24,55,Y
+ZX101-301,ZX101-301-201-077,1,ZX-101 10 mg,2,Y,DIZZY,Dizziness,Nervous system disorders,MILD,1,N,NOT RELATED,2025-04-21,-5,N
+ZX101-301,ZX101-301-201-077,2,ZX-101 10 mg,2,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MODERATE,2,N,NOT RELATED,2025-04-20,-6,N
+ZX101-301,ZX101-301-103-078,1,ZX-101 20 mg,3,Y,ELEVATED ALT,Alanine aminotransferase increased,Investigations,SEVERE,3,N,NOT RELATED,2025-03-11,30,Y
+ZX101-301,ZX101-301-202-079,1,Placebo,1,Y,NAUSEA,Nausea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-10-12,49,Y
+ZX101-301,ZX101-301-202-079,2,Placebo,1,Y,NAUSEA,Nausea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-09-14,21,Y
+ZX101-301,ZX101-301-202-079,3,Placebo,1,Y,headache,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-09-03,10,Y
+ZX101-301,ZX101-301-103-080,1,ZX-101 10 mg,2,Y,STOMACH ACHE,Abdominal pain upper,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-06-18,23,Y
+ZX101-301,ZX101-301-103-080,2,ZX-101 10 mg,2,Y,PRURITUS,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-07-16,51,Y
+ZX101-301,ZX101-301-301-084,1,ZX-101 20 mg,3,Y,UPPER RESPIRATORY INFECTION,Upper respiratory tract infection,Infections and infestations,MILD,1,N,RELATED,2025-11-05,65,Y
+ZX101-301,ZX101-301-301-084,2,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MILD,1,N,NOT RELATED,2025-09-08,7,Y
+ZX101-301,ZX101-301-102-085,1,Placebo,1,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-07-18,5,Y
+ZX101-301,ZX101-301-102-085,2,Placebo,1,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-08-18,36,Y
+ZX101-301,ZX101-301-102-085,3,Placebo,1,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-08-06,24,Y
+ZX101-301,ZX101-301-101-086,1,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-05-14,75,Y
+ZX101-301,ZX101-301-101-086,2,ZX-101 10 mg,2,Y,FATIGUE,Fatigue,General disorders and administration site conditions,MILD,1,N,NOT RELATED,2025-04-27,58,Y
+ZX101-301,ZX101-301-301-087,1,ZX-101 20 mg,3,Y,ALT INCREASED,Alanine aminotransferase increased,Investigations,MODERATE,2,N,NOT RELATED,2025-07-17,55,Y
+ZX101-301,ZX101-301-301-087,2,ZX-101 20 mg,3,Y,ALT INCREASED,Alanine aminotransferase increased,Investigations,MILD,1,N,RELATED,2025-08-14,83,Y
+ZX101-301,ZX101-301-103-089,1,ZX-101 10 mg,2,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-04-03,26,Y
+ZX101-301,ZX101-301-103-089,2,ZX-101 10 mg,2,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-04-24,47,Y
+ZX101-301,ZX101-301-103-089,3,ZX-101 10 mg,2,Y,STOMACH ACHE,Abdominal pain upper,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-04-01,24,Y
+ZX101-301,ZX101-301-103-089,4,ZX-101 10 mg,2,Y,STOMACH ACHE,Abdominal pain upper,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-04-22,45,Y
+ZX101-301,ZX101-301-103-089,5,ZX-101 10 mg,2,Y,DIZZINESS,Dizziness,Nervous system disorders,MILD,1,N,RELATED,2025-04-09,32,Y
+ZX101-301,ZX101-301-103-090,1,ZX-101 20 mg,3,Y,DIARRHEA,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,NOT RELATED,2025-07-18,75,Y
+ZX101-301,ZX101-301-103-090,2,ZX-101 20 mg,3,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-06-13,40,Y
+ZX101-301,ZX101-301-103-090,3,ZX-101 20 mg,3,Y,ELEVATED ALT,Alanine aminotransferase increased,Investigations,MILD,1,N,NOT RELATED,2025-07-13,70,Y
+ZX101-301,ZX101-301-101-093,1,ZX-101 20 mg,3,Y,STOMACH ACHE,Abdominal pain upper,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-09-01,27,Y
+ZX101-301,ZX101-301-202-095,1,ZX-101 10 mg,2,Y,DIARRHEA,Diarrhoea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-03-12,31,Y
+ZX101-301,ZX101-301-202-095,2,ZX-101 10 mg,2,Y,DIARRHEA,Diarrhoea,Gastrointestinal disorders,MODERATE,2,N,RELATED,2025-04-05,55,Y
+ZX101-301,ZX101-301-202-096,1,ZX-101 20 mg,3,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-03-09,6,Y
+ZX101-301,ZX101-301-202-096,2,ZX-101 20 mg,3,Y,UPPER ABDOMINAL PAIN,Abdominal pain upper,Gastrointestinal disorders,MILD,1,N,RELATED,2025-04-17,45,Y
+ZX101-301,ZX101-301-202-096,3,ZX-101 20 mg,3,Y,URTI,Upper respiratory tract infection,Infections and infestations,MILD,1,N,NOT RELATED,2025-04-19,47,Y
+ZX101-301,ZX101-301-101-102,1,ZX-101 20 mg,3,Y,PRURITUS,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-09-20,50,Y
+ZX101-301,ZX101-301-101-102,2,ZX-101 20 mg,3,Y,ITCHING,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,RELATED,2025-08-09,8,Y
+ZX101-301,ZX101-301-202-104,1,ZX-101 10 mg,2,Y,STOMACH ACHE,Abdominal pain upper,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-05-27,19,Y
+ZX101-301,ZX101-301-301-105,1,ZX-101 20 mg,3,Y,FEELING SICK,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-06-03,42,Y
+ZX101-301,ZX101-301-301-105,2,ZX-101 20 mg,3,Y,headache,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-07-13,82,Y
+ZX101-301,ZX101-301-301-105,3,ZX-101 20 mg,3,Y,FATIGUE,Fatigue,General disorders and administration site conditions,MILD,1,N,RELATED,2025-04-29,7,Y
+ZX101-301,ZX101-301-101-108,1,ZX-101 20 mg,3,Y,UPPER ABDOMINAL PAIN,Abdominal pain upper,Gastrointestinal disorders,MILD,1,N,RELATED,2025-09-30,47,Y
+ZX101-301,ZX101-301-101-108,2,ZX-101 20 mg,3,Y,HEAD ACHE,Headache,Nervous system disorders,MILD,1,N,NOT RELATED,2025-10-14,61,Y
+ZX101-301,ZX101-301-101-109,1,Placebo,1,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-08-26,77,Y
+ZX101-301,ZX101-301-101-109,2,Placebo,1,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,NOT RELATED,2025-08-05,56,Y
+ZX101-301,ZX101-301-201-110,1,ZX-101 10 mg,2,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,SEVERE,3,N,NOT RELATED,2025-06-21,27,Y
+ZX101-301,ZX101-301-301-113,1,ZX-101 10 mg,2,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,RELATED,2025-10-24,26,Y
+ZX101-301,ZX101-301-103-115,1,Placebo,1,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,MODERATE,2,N,RELATED,2025-08-03,65,Y
+ZX101-301,ZX101-301-103-115,2,Placebo,1,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,MILD,1,N,RELATED,2025-07-02,33,Y
+ZX101-301,ZX101-301-102-116,1,ZX-101 10 mg,2,Y,FATIGUE,Fatigue,General disorders and administration site conditions,MILD,1,N,NOT RELATED,2025-05-24,79,Y
+ZX101-301,ZX101-301-201-117,1,ZX-101 20 mg,3,Y,NAUSEA,Nausea,Gastrointestinal disorders,SEVERE,3,Y,NOT RELATED,2025-09-22,23,Y
+ZX101-301,ZX101-301-201-117,2,ZX-101 20 mg,3,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-09-30,31,Y
+ZX101-301,ZX101-301-201-117,3,ZX-101 20 mg,3,Y,HEADACHE,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-09-23,24,Y
+ZX101-301,ZX101-301-201-117,4,ZX-101 20 mg,3,Y,TIREDNESS,Fatigue,General disorders and administration site conditions,MODERATE,2,N,RELATED,2025-09-29,30,Y
+ZX101-301,ZX101-301-102-120,1,ZX-101 20 mg,3,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MODERATE,2,N,RELATED,2025-08-11,72,Y
+ZX101-301,ZX101-301-301-122,1,ZX-101 10 mg,2,Y,DIARRHEA,Diarrhoea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-02-01,-10,N
+ZX101-301,ZX101-301-301-122,2,ZX-101 10 mg,2,Y,BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MILD,1,N,RELATED,2025-02-19,9,Y
+ZX101-301,ZX101-301-101-126,1,ZX-101 20 mg,3,Y,PRURITUS,Pruritus,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-05-26,-5,N
+ZX101-301,ZX101-301-101-127,1,Placebo,1,Y,FEELING SICK,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-08-14,23,Y
+ZX101-301,ZX101-301-103-130,1,Placebo,1,Y,LOOSE STOOLS,Diarrhoea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-09-23,5,Y
+ZX101-301,ZX101-301-103-130,2,Placebo,1,Y,HEAD ACHE,Headache,Nervous system disorders,MODERATE,2,N,NOT RELATED,2025-11-02,45,Y
+ZX101-301,ZX101-301-103-130,3,Placebo,1,Y,URTI,Upper respiratory tract infection,Infections and infestations,MODERATE,2,N,NOT RELATED,2025-11-30,73,Y
+ZX101-301,ZX101-301-103-130,4,Placebo,1,Y,BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MILD,1,N,NOT RELATED,2025-11-23,66,Y
+ZX101-301,ZX101-301-301-131,1,ZX-101 10 mg,2,Y,HEADACHE,Headache,Nervous system disorders,MODERATE,2,N,RELATED,2025-12-24,84,Y
+ZX101-301,ZX101-301-301-131,2,ZX-101 10 mg,2,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-11-08,38,Y
+ZX101-301,ZX101-301-301-131,3,ZX-101 10 mg,2,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MILD,1,N,RELATED,2025-11-06,36,Y
+ZX101-301,ZX101-301-301-131,4,ZX-101 10 mg,2,Y,ELEVATED ALT,Alanine aminotransferase increased,Investigations,MILD,1,N,RELATED,2025-12-24,84,Y
+ZX101-301,ZX101-301-103-135,1,ZX-101 20 mg,3,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,MODERATE,2,N,RELATED,2025-07-10,53,Y
+ZX101-301,ZX101-301-301-140,1,ZX-101 10 mg,2,Y,FEELING SICK,Nausea,Gastrointestinal disorders,MILD,1,N,NOT RELATED,2025-06-19,31,Y
+ZX101-301,ZX101-301-301-140,2,ZX-101 10 mg,2,Y,COMMON COLD,Nasopharyngitis,Infections and infestations,SEVERE,3,N,RELATED,2025-05-16,-4,N
+ZX101-301,ZX101-301-301-140,3,ZX-101 10 mg,2,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,MILD,1,N,NOT RELATED,2025-06-14,26,Y
+ZX101-301,ZX101-301-103-141,1,ZX-101 20 mg,3,Y,RASH,Rash,Skin and subcutaneous tissue disorders,MILD,1,N,NOT RELATED,2025-04-18,62,Y
+ZX101-301,ZX101-301-102-146,1,ZX-101 10 mg,2,Y,HEADACHE,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-05-14,5,Y
+ZX101-301,ZX101-301-101-147,1,ZX-101 20 mg,3,Y,nausea,Nausea,Gastrointestinal disorders,SEVERE,3,Y,NOT RELATED,2025-04-02,-3,N
+ZX101-301,ZX101-301-201-148,1,Placebo,1,Y,NASOPHARYNGITIS,Nasopharyngitis,Infections and infestations,MODERATE,2,N,NOT RELATED,2025-09-23,3,Y
+ZX101-301,ZX101-301-202-150,1,ZX-101 20 mg,3,Y,nausea,Nausea,Gastrointestinal disorders,SEVERE,3,N,RELATED,2025-07-29,61,Y
+ZX101-301,ZX101-301-202-151,1,Placebo,1,Y,FATIGUE,Fatigue,General disorders and administration site conditions,MILD,1,N,NOT RELATED,2025-07-31,-7,N
+ZX101-301,ZX101-301-101-152,1,ZX-101 10 mg,2,Y,HEAD ACHE,Headache,Nervous system disorders,MILD,1,N,RELATED,2025-05-15,28,Y
+ZX101-301,ZX101-301-102-155,1,ZX-101 10 mg,2,Y,nausea,Nausea,Gastrointestinal disorders,MILD,1,N,RELATED,2025-11-09,56,Y
+ZX101-301,ZX101-301-102-155,2,ZX-101 10 mg,2,Y,ELEVATED ALT,Alanine aminotransferase increased,Investigations,MILD,1,N,NOT RELATED,2025-10-02,18,Y
+ZX101-301,ZX101-301-201-156,1,ZX-101 20 mg,3,Y,LOWER BACK PAIN,Back pain,Musculoskeletal and connective tissue disorders,MODERATE,2,N,RELATED,2025-09-06,51,Y

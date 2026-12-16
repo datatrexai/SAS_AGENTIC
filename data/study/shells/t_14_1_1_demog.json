@@ -1,0 +1,29 @@
+{
+  "shell_id": "T-14.1.1",
+  "program_name": "t_14_1_1_demog",
+  "title": "Table 14.1.1 Demographic and Baseline Characteristics",
+  "population": "Safety Analysis Set",
+  "population_filter": "ADSL.SAFFL = 'Y'",
+  "treatment_variable": "TRT01A / TRT01AN (actual treatment)",
+  "columns": ["Placebo", "ZX-101 10 mg", "ZX-101 20 mg", "Total"],
+  "big_n": "Column header N = number of subjects in the Safety Analysis Set in each actual treatment group, from ADSL",
+  "datasets": ["ADSL"],
+  "rows": [
+    {"block": "Age (years)", "variable": "AGE", "type": "continuous", "statistics": ["n", "Mean (SD)", "Median", "Min, Max"]},
+    {"block": "Age group, n (%)", "variable": "AGEGR1", "type": "categorical", "order_by": "AGEGR1N", "levels": ["<65", ">=65"]},
+    {"block": "Sex, n (%)", "variable": "SEX", "type": "categorical", "levels": ["F", "M"], "display_labels": {"F": "Female", "M": "Male"}},
+    {"block": "Race, n (%)", "variable": "RACE", "type": "categorical", "levels": ["AMERICAN INDIAN OR ALASKA NATIVE", "ASIAN", "BLACK OR AFRICAN AMERICAN", "WHITE", "MULTIPLE"], "show_zero_rows": true},
+    {"block": "Ethnicity, n (%)", "variable": "ETHNIC", "type": "categorical", "levels": ["HISPANIC OR LATINO", "NOT HISPANIC OR LATINO"]},
+    {"block": "Baseline weight (kg)", "variable": "WEIGHTBL", "type": "continuous", "statistics": ["n", "Mean (SD)", "Median", "Min, Max"]},
+    {"block": "Baseline BMI (kg/m2)", "variable": "BMIBL", "type": "continuous", "statistics": ["n", "Mean (SD)", "Median", "Min, Max"]}
+  ],
+  "decimal_rules": "Mean and median: one more decimal than the raw data; SD: two more; Min/Max: same as raw data. AGE is integer; WEIGHTBL and BMIBL have 1 decimal.",
+  "percent_rule": "Percentages use the column big N as denominator, one decimal place. Do not display (0.0) for zero counts: show 0.",
+  "mock": "                                Placebo      ZX-101 10 mg   ZX-101 20 mg   Total\n                                (N=xx)       (N=xx)         (N=xx)         (N=xxx)\nAge (years)\n  n                             xx           xx             xx             xxx\n  Mean (SD)                     xx.x (xx.xx) xx.x (xx.xx)   xx.x (xx.xx)   xx.x (xx.xx)\n  Median                        xx.x         xx.x           xx.x           xx.x\n  Min, Max                      xx, xx       xx, xx         xx, xx         xx, xx\nAge group, n (%)\n  <65                           xx (xx.x)    xx (xx.x)      xx (xx.x)      xxx (xx.x)\n  >=65                          xx (xx.x)    xx (xx.x)      xx (xx.x)      xxx (xx.x)\nSex, n (%)\n  Female                        xx (xx.x)    ...\n  Male                          xx (xx.x)    ...\nRace, n (%)\n  American Indian or Alaska Native ...\n  ...\nEthnicity, n (%)\n  ...\nBaseline weight (kg)\n  n / Mean (SD) / Median / Min, Max\nBaseline BMI (kg/m2)\n  n / Mean (SD) / Median / Min, Max",
+  "footnotes": [
+    "N = number of subjects in the Safety Analysis Set; percentages are based on N.",
+    "Subjects are summarised by actual treatment received.",
+    "BMI = body mass index; SD = standard deviation."
+  ],
+  "output": "RTF, landscape, Courier New 9pt, file t_14_1_1_demog.rtf"
+}
